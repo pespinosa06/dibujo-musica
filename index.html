@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dibujo Sonoro - Interfaz Musical Interactiva</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/2.0.5/p5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/15.3.3/Tone.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Dibujo Sonoro</h1>
+            <p>Dibuja para crear música - Cada trazo genera una melodía única</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Panel de Control -->
+            <aside class="control-panel">
+                <div class="section">
+                    <h3>Instrumentos</h3>
+                    <div class="instrument-grid" id="instrumentGrid">
+                        <!-- Los instrumentos se generarán dinámicamente -->
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Controles de Audio</h3>
+                    <button class="btn btn--primary" id="startAudioBtn">Iniciar Audio</button>
+                    <div class="audio-inactive" id="audioControls">
+                        <div class="form-group">
+                            <label class="form-label" for="volumeSlider">Volumen</label>
+                            <input type="range" id="volumeSlider" class="form-control" min="0" max="100" value="70">
+                            <span id="volumeValue">70%</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="tempoSlider">Tempo (BPM)</label>
+                            <input type="range" id="tempoSlider" class="form-control" min="60" max="180" value="120">
+                            <span id="tempoValue">120</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="scaleSelect">Escala Musical</label>
+                            <select id="scaleSelect" class="form-control">
+                                <option value="Major">Mayor</option>
+                                <option value="Minor">Menor</option>
+                                <option value="Pentatonic">Pentatónica</option>
+                                <option value="Chromatic">Cromática</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Reproducción</h3>
+                    <div class="playback-controls audio-inactive" id="playbackControls">
+                        <button class="btn btn--primary" id="playBtn">▶ Reproducir</button>
+                        <button class="btn btn--secondary" id="stopBtn">⏹ Parar</button>
+                        <button class="btn btn--outline" id="clearBtn">🗑 Limpiar</button>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Información</h3>
+                    <div class="info-panel">
+                        <p><strong>Instrumento actual:</strong> <span id="currentInstrument">Basic Synth</span></p>
+                        <p><strong>Notas dibujadas:</strong> <span id="noteCount">0</span></p>
+                        <p><strong>Estado:</strong> <span id="statusText" class="status status--info">Listo para dibujar</span></p>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Canvas de Dibujo -->
+            <section class="canvas-container">
+                <div class="canvas-header">
+                    <h3>Lienzo Musical</h3>
+                    <p>Dibuja con el mouse o toca la pantalla - La altura controla el tono, la posición horizontal el tiempo</p>
+                </div>
+                <div id="p5Canvas" class="canvas-wrapper"></div>
+                <div class="canvas-footer">
+                    <div class="legend">
+                        <span class="legend-item">⬆ Arriba = Notas agudas</span>
+                        <span class="legend-item">⬇ Abajo = Notas graves</span>
+                        <span class="legend-item">➡ Derecha = Avance temporal</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
